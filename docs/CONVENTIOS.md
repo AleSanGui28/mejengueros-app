@@ -55,3 +55,12 @@ Usamos la convención [Conventional Commits](https://www.conventionalcommits.org
 2. Evita commits grandes y mezclados (hazlos atómicos).
 3. Siempre abre un **Pull Request** para pasar de `feature/*` → `dev`.
 4. Actualiza el `CHANGELOG.md` cuando un cambio pase a `main`.
+
+## 🧮 Estimación
+
+- **Fibonacci points**: 1, 2, 3, 5, 8, 13
+- **Guía T-Shirt**: XS=1, S=2, M=3, L=5, XL=8 (mapear a Fibonacci)
+- **Reglas**:
+  1. Si algo parece >8 puntos, **dividirlo** en sub-issues.
+  2. Usar **Planning Poker** con al menos 2 estimadores.
+  3. Estimar con base en el **alcance y criterios de aceptación** (no horas).

@@ -1,0 +1,30 @@
+name: Bug report
+description: Report a defect in mejenguerOS
+title: "fix: <short title>"
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      placeholder: Actual vs Expected behavior
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: "1) Go to..., 2) Click..., 3) See error..."
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "dev | stage | main(production) + browser/os"
+  - type: input
+    id: severity
+    attributes:
+      label: Severity
+      placeholder: "blocker | critical | major | minor | trivial"
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      placeholder: Logs, screenshots, URLs

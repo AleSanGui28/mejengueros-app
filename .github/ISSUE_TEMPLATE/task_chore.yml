@@ -1,0 +1,15 @@
+name: Chore task
+description: Maintenance or infra task
+title: "chore: <short title>"
+labels: ["chore"]
+body:
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      placeholder: What will be maintained/updated?
+  - type: input
+    id: points
+    attributes:
+      label: Story Points (Fibonacci)
+      placeholder: "1 | 2 | 3 | 5 | 8"
