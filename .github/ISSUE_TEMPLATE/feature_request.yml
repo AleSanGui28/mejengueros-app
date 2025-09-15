@@ -1,0 +1,35 @@
+name: Feature request
+description: Propose a new capability for mejenguerOS
+title: "feat: <short title>"
+labels: ["feature"]
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Why is this needed? User problem, constraints, assumptions.
+      placeholder: Describe background and goals...
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria (Given/When/Then)
+      description: List testable outcomes.
+      placeholder: |
+        - Given ...
+          When ...
+          Then ...
+  - type: input
+    id: points
+    attributes:
+      label: Story Points (Fibonacci)
+      placeholder: "1 | 2 | 3 | 5 | 8 | 13"
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options: ["P0 - Critical", "P1 - High", "P2 - Medium", "P3 - Low"]
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks / Dependencies
+      placeholder: Blockers, external APIs, data migrations...
