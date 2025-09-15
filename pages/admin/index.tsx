@@ -1,5 +1,6 @@
 import { getSession, signOut } from "next-auth/react";
 import type { GetServerSideProps } from "next";
+import Link from "next/link";
 import { Button, Container, Stack, Typography } from "@mui/material";
 
 export default function AdminHome({ groupId }: { groupId: string }) {
@@ -12,6 +13,12 @@ export default function AdminHome({ groupId }: { groupId: string }) {
         mb={3}
       >
         <Typography variant="h5">Panel del grupo: {groupId}</Typography>
+        <Link href="/admin/events/new">
+          <Button variant="contained" sx={{ mt: 2 }}>
+            Crear evento
+          </Button>
+        </Link>
+
         <Button
           variant="outlined"
           onClick={() => signOut({ callbackUrl: "/" })}
