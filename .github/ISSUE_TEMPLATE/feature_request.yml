@@ -18,11 +18,11 @@ body:
         - Given ...
           When ...
           Then ...
-  - type: input
+  - type: dropdown
     id: points
     attributes:
       label: Story Points (Fibonacci)
-      placeholder: "1 | 2 | 3 | 5 | 8 | 13"
+      options: ["1", "2", "3", "5", "8", "13"]
   - type: dropdown
     id: priority
     attributes:

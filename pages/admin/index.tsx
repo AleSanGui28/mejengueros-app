@@ -13,9 +13,9 @@ export default function AdminHome({ groupId }: { groupId: string }) {
         mb={3}
       >
         <Typography variant="h5">Panel del grupo: {groupId}</Typography>
-        <Link href="/admin/events/new">
+        <Link href="/admin/events">
           <Button variant="contained" sx={{ mt: 2 }}>
-            Crear evento
+            Eventos
           </Button>
         </Link>
 
