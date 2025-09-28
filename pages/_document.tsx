@@ -17,6 +17,19 @@ export default class MyDocument extends Document {
         <Head>
           {/* PWA primary color */}
           <meta name="theme-color" content={theme.palette.primary.main} />
+
+          {/* ===== FAVICONS & MANIFEST ===== */}
+          {/* Favicon clásico (fallback universal) */}
+          <link rel="icon" href="/favicon.ico" sizes="any" />
+          {/* Favicon SVG (moderno y nítido en alta densidad) */}
+          <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+          {/* Apple Touch Icon (iOS home screen) */}
+          <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+          {/* Android / PWA icons (si usas manifest) */}
+          <link rel="manifest" href="/site.webmanifest" />
+          {/* Safari pinned tab (opcional) */}
+          <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#2ecc71" />
+
           {/* Inyectar estilos de Emotion/MUI del SSR */}
           {(this.props as any).emotionStyleTags}
         </Head>
