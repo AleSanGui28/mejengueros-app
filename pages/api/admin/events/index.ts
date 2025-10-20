@@ -11,10 +11,38 @@ export default async function handler(
   const session = await getServerSession(req, res, authOptions as any);
   if (!session) return res.status(401).json({ error: "unauthorized" });
   await connectDB();
-  const events = await Event.find({ groupId: (session as any).groupDbId })
+
+  const {
+    query = "",
+    from,
+    to,
+    state,
+  } = req.query as {
+    query?: string;
+    from?: string;
+    to?: string;
+    state?: "open" | "locked" | "closed" | "";
+  };
+
+  const filter: any = { groupId: (session as any).groupDbId };
+
+  if (query) {
+    filter.title = { $regex: query, $options: "i" };
+  }
+  if (state) {
+    filter.state = state;
+  }
+  if (from || to) {
+    filter.when = {};
+    if (from) filter.when.$gte = new Date(from);
+    if (to) filter.when.$lte = new Date(to);
+  }
+
+  const events = await Event.find(filter)
     .sort({ when: -1 })
-    .limit(30)
+    .limit(100) // ajusta si quieres paginado
     .lean();
+
   res.json({
     ok: true,
     events: events.map((e) => ({
