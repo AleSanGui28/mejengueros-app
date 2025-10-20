@@ -1,0 +1,20 @@
+import * as React from "react";
+import { Box } from "@mui/material";
+
+export default function Logo({ size = 140 }: { size?: number }) {
+  return (
+    <Box
+      component="img"
+      src="/logo_escudo.png"
+      alt="Logo mejenguerOS"
+      sx={{
+        height: size,
+        width: "auto",
+        display: "block",
+        mx: "auto",
+        filter: "drop-shadow(0 10px 20px rgba(0,0,0,.45))",
+        userSelect: "none",
+      }}
+    />
+  );
+}
