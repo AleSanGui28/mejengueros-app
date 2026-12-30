@@ -8,14 +8,14 @@ export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
 ) {
-  const session = await getServerSession(req, res, authOptions as any);
+  const session = await getServerSession(req, res, authOptions);
   if (!session) return res.status(401).json({ error: "unauthorized" });
 
   const { id } = req.query;
   await connectDB();
   const ev = await Event.findOne({
     _id: id,
-    groupId: (session as any).groupDbId,
+    groupId: session.groupDbId,
   }).lean<IEvent>();
   if (!ev) return res.status(404).json({ error: "not_found" });
 

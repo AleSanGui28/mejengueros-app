@@ -10,7 +10,7 @@ import createEmotionServer from "@emotion/server/create-instance";
 import theme from "@/styles/theme";
 import createEmotionCache from "@/styles/createEmotionCache";
 
-export default class MyDocument extends Document {
+export default class MyDocument extends Document<{ emotionStyleTags?: React.ReactNode }> {
   render() {
     return (
       <Html lang="es">
@@ -31,7 +31,7 @@ export default class MyDocument extends Document {
           <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#2ecc71" />
 
           {/* Inyectar estilos de Emotion/MUI del SSR */}
-          {(this.props as any).emotionStyleTags}
+          {this.props.emotionStyleTags}
         </Head>
         <body>
           <Main />
@@ -49,8 +49,8 @@ MyDocument.getInitialProps = async (ctx: DocumentContext) => {
 
   ctx.renderPage = () =>
     originalRenderPage({
-      enhanceApp: (App: any) => (props) =>
-        <App emotionCache={cache} {...props} />,
+      enhanceApp: (App) => (props) =>
+        <App {...{ emotionCache: cache, ...props }} />,
     });
 
   const initialProps = await Document.getInitialProps(ctx);
@@ -59,7 +59,6 @@ MyDocument.getInitialProps = async (ctx: DocumentContext) => {
     <style
       data-emotion={`${style.key} ${style.ids.join(" ")}`}
       key={style.key}
-      // eslint-disable-next-line react/no-danger
       dangerouslySetInnerHTML={{ __html: style.css }}
     />
   ));
@@ -67,5 +66,5 @@ MyDocument.getInitialProps = async (ctx: DocumentContext) => {
   return {
     ...initialProps,
     emotionStyleTags,
-  } as any;
+  };
 };

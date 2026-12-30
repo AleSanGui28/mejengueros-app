@@ -1,9 +1,8 @@
-import NextAuth, { Session, type NextAuthOptions } from "next-auth";
+import NextAuth, { type NextAuthOptions } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { verify } from "argon2";
 import { connectDB } from "@/lib/db";
 import Group from "@/models/Group";
-import { JWT } from "next-auth/jwt";
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -27,16 +26,16 @@ export const authOptions: NextAuthOptions = {
   ],
   session: { strategy: "jwt" },
   callbacks: {
-    async jwt({ token, user }: { token: JWT; user?: any }) {
+    async jwt({ token, user }) {
       if (user) {
-        token.groupId = (user as any).groupId;
-        token.groupDbId = (user as any).id;
+        token.groupId = user.groupId;
+        token.groupDbId = user.id;
       }
       return token;
     },
-    async session({ session, token }: { session: Session; token: JWT }) {
-      (session as any).groupId = token.groupId;
-      (session as any).groupDbId = token.groupDbId;
+    async session({ session, token }) {
+      session.groupId = token.groupId;
+      session.groupDbId = token.groupDbId;
       return session;
     },
   },

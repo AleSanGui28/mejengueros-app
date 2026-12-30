@@ -13,7 +13,7 @@ export default async function handler(
   res: NextApiResponse
 ) {
   if (req.method !== "POST") return res.status(405).end();
-  const session = await getServerSession(req, res, authOptions as any);
+  const session = await getServerSession(req, res, authOptions);
   if (!session) return res.status(401).json({ error: "unauthorized" });
 
   const { id } = req.query;
@@ -23,11 +23,11 @@ export default async function handler(
   await connectDB();
   const ev = await Event.findOne({
     _id: id,
-    groupId: (session as any).groupDbId,
+    groupId: session.groupDbId,
   });
   if (!ev) return res.status(404).json({ error: "not_found" });
 
-  const ok = removeEnrollment(ev as any, parsed.data.enrollmentId);
+  const ok = removeEnrollment(ev, parsed.data.enrollmentId);
   if (!ok) return res.status(400).json({ error: "enrollment_not_found" });
 
   await ev.save();

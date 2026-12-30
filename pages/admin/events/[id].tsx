@@ -1,4 +1,5 @@
 "use client";
+import type { IEnrollment } from "@/models/Event";
 import { useRouter } from "next/router";
 import useSWR from "swr";
 import {
@@ -14,6 +15,8 @@ import {
   MenuItem,
 } from "@mui/material";
 import React from "react";
+
+type Enrollment = Pick<IEnrollment, "name" | "role" | "status"> & { _id: string };
 
 const fetcher = (url: string) => fetch(url).then((r) => r.json());
 
@@ -110,7 +113,7 @@ export default function AdminEventDetail() {
                 Campo{" "}
                 {
                   ev.enrollments.filter(
-                    (x: any) => x.role === "field" && x.status === "confirmed"
+                    (x: Enrollment) => x.role === "field" && x.status === "confirmed"
                   ).length
                 }
                 /{ev.slots.field}
@@ -121,7 +124,7 @@ export default function AdminEventDetail() {
                 onChange={(n) => updateSlots(n, undefined)}
               />
               <ListManager
-                items={ev.enrollments.filter((x: any) => x.role === "field")}
+                items={ev.enrollments.filter((x: Enrollment) => x.role === "field")}
                 onRemove={removeEnrollment}
                 onMove={moveEnrollment}
               />
@@ -135,7 +138,7 @@ export default function AdminEventDetail() {
                 Portero{" "}
                 {
                   ev.enrollments.filter(
-                    (x: any) =>
+                    (x: Enrollment) =>
                       x.role === "goalkeeper" && x.status === "confirmed"
                   ).length
                 }
@@ -148,7 +151,7 @@ export default function AdminEventDetail() {
               />
               <ListManager
                 items={ev.enrollments.filter(
-                  (x: any) => x.role === "goalkeeper"
+                  (x: Enrollment) => x.role === "goalkeeper"
                 )}
                 onRemove={removeEnrollment}
                 onMove={moveEnrollment}
@@ -199,19 +202,19 @@ function ListManager({
   onRemove,
   onMove,
 }: {
-  items: any[];
+  items: Enrollment[];
   onRemove: (id: string) => void;
   onMove: (id: string, to: "field" | "goalkeeper") => void;
 }) {
   return (
     <Stack spacing={1} sx={{ mt: 1 }}>
-      {items.map((e: any) => (
+      {items.map((e) => (
         <Stack key={e._id} direction="row" spacing={1} alignItems="center">
           <Typography sx={{ minWidth: 140 }}>{e.name}</Typography>
           <Select
             size="small"
             value={e.role}
-            onChange={(ev) => onMove(e._id, ev.target.value as any)}
+            onChange={(ev) => onMove(e._id, ev.target.value as Enrollment["role"])}
           >
             <MenuItem value="field">Campo</MenuItem>
             <MenuItem value="goalkeeper">Portero</MenuItem>

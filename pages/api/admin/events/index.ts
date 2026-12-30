@@ -1,14 +1,15 @@
+import type { FilterQuery } from "mongoose";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "../../auth/[...nextauth]";
 import { connectDB } from "@/lib/db";
-import Event from "@/models/Event";
+import Event, { type IEvent } from "@/models/Event";
 
 export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
 ) {
-  const session = await getServerSession(req, res, authOptions as any);
+  const session = await getServerSession(req, res, authOptions);
   if (!session) return res.status(401).json({ error: "unauthorized" });
   await connectDB();
 
@@ -24,7 +25,7 @@ export default async function handler(
     state?: "open" | "locked" | "closed" | "";
   };
 
-  const filter: any = { groupId: (session as any).groupDbId };
+  const filter: FilterQuery<IEvent> = { groupId: session.groupDbId };
 
   if (query) {
     filter.title = { $regex: query, $options: "i" };
