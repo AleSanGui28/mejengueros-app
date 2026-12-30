@@ -1,7 +1,11 @@
-import NextAuth, { DefaultSession } from "next-auth";
+import type { DefaultSession } from "next-auth";
 import { JWT as DefaultJWT } from "next-auth/jwt";
 
 declare module "next-auth" {
+  interface User {
+    groupId?: string;
+  }
+
   interface Session extends DefaultSession {
     groupId?: string;
     groupDbId?: string;

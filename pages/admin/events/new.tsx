@@ -47,8 +47,8 @@ export default function NewEvent() {
       } else {
         router.push(`/e/${j.event.publicCode}`);
       }
-    } catch (err: any) {
-      setError(err?.message || "Error de red");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Error de red");
     } finally {
       setLoading(false);
     }

@@ -41,7 +41,7 @@ flowchart TD
     H --> I[(MongoDB)]
 ```
 
-API routes coordinate validation, authorization, business rules, and persistence. Some domain logic lives in `lib/`, while individual handlers still make some decisions. To understand a behavior, trace the request from the page to the model.
+API routes coordinate validation, authorization, business rules, and persistence. Enrollment rules live in [events-domain.ts](../lib/events-domain.ts) and [events-admin.ts](../lib/events-admin.ts). The older `lib/event-domain.ts` path re-exports the shared rules. Other domain logic lives in `lib/`, while individual handlers still make some decisions. To understand a behavior, trace the request from the page to the model.
 
 | Area | Start here | Also check |
 |---|---|---|
@@ -118,7 +118,6 @@ These findings come from the initial review. Reproduce each case on your branch 
 | High | The capacity check and database write are separate. Test two concurrent sign-ups for the last spot in an isolated database. Exactly one additional player should be confirmed. This risk still needs verification against MongoDB. |
 | High | In `moveEnrollment()`, the reference to the original enrollment reflects later mutations. An in-memory test showed that moving a confirmed outfield player to goalkeeper can leave the first outfield substitute waiting despite the vacancy. |
 | Medium | Reducing capacity can leave more confirmed players than spots. Agree on a policy before displacing anyone. |
-| Medium | Active handlers import `lib/events-domain.ts`. A duplicate implementation exists in `lib/event-domain.ts`. Check imports before changing the rules. |
 | Medium | The dashboard uses sample statistics. The models include fields for group defaults, recurring events, and automatic scheduling. Integration into the workflow is pending. |
 
 ## Checks before handing off changes

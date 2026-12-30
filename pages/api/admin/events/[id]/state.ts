@@ -12,7 +12,7 @@ export default async function handler(
   res: NextApiResponse
 ) {
   if (req.method !== "PATCH") return res.status(405).end();
-  const session = await getServerSession(req, res, authOptions as any);
+  const session = await getServerSession(req, res, authOptions);
   if (!session) return res.status(401).json({ error: "unauthorized" });
 
   const { id } = req.query;
@@ -22,7 +22,7 @@ export default async function handler(
   await connectDB();
   const ev = await Event.findOne({
     _id: id,
-    groupId: (session as any).groupDbId,
+    groupId: session.groupDbId,
   });
   if (!ev) return res.status(404).json({ error: "not_found" });
 

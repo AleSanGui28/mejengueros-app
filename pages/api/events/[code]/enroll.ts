@@ -1,3 +1,4 @@
+import type { IEnrollment } from "@/models/Event";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { z } from "zod";
 import { connectDB } from "@/lib/db";
@@ -30,7 +31,7 @@ export default async function handler(
 
   const nameLC = parsed.data.name.trim().toLowerCase();
   const already = event.enrollments.find(
-    (e: any) =>
+    (e: IEnrollment) =>
       (parsed.data.deviceKey && e.deviceKey === parsed.data.deviceKey) ||
       e.name.trim().toLowerCase() === nameLC
   );

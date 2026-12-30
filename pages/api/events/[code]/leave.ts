@@ -1,3 +1,4 @@
+import type { IEnrollment } from "@/models/Event";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { z } from "zod";
 import { connectDB } from "@/lib/db";
@@ -26,7 +27,7 @@ export default async function handler(
   if (!event) return res.status(404).json({ error: "not_found" });
 
   const idx = event.enrollments.findIndex(
-    (e: any) =>
+    (e: IEnrollment) =>
       (parsed.data.enrollmentId &&
         String(e._id) === parsed.data.enrollmentId) ||
       (parsed.data.deviceKey && e.deviceKey === parsed.data.deviceKey)

@@ -21,7 +21,7 @@ export default async function handler(
 ) {
   if (req.method !== "POST") return res.status(405).end();
 
-  const session = await getServerSession(req, res, authOptions as any);
+  const session = await getServerSession(req, res, authOptions);
   if (!session) return res.status(401).json({ error: "unauthorized" });
 
   const parsed = CreateEventSchema.safeParse(JSON.parse(req.body || "{}"));
@@ -29,7 +29,7 @@ export default async function handler(
 
   await connectDB();
 
-  const group = await Group.findById((session as any).groupDbId);
+  const group = await Group.findById(session.groupDbId);
   if (!group) return res.status(401).json({ error: "group_not_found" });
 
   const publicCode = makePublicCode(parsed.data.title, parsed.data.when);
